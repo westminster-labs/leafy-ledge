@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leafy Ledge</title>
+<meta name="claude:search" content="A care dashboard for six houseplants on a windowsill: polka dot plant, anthurium, urn plant bromeliad, baby rubber plant, dragon tree and spider plant. Each plant is drawn as a detailed pencil-and-wash sketch, with a thirst gauge, today's checklist, a seven-day care calendar and per-plant needs for light, water and humidity. Works like a plant journal or watering tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1410);--ink:light-dark(#18211b,#e6ebe5);--mute:light-dark(#59645c,#9eaaa1);--line:light-dark(#e2e6de,#24302a);--card:light-dark(#f5f7f2,#131d17);--green:light-dark(#1d4f37,#123424);--pink:light-dark(#c8306b,#f07aa3);--pinkbg:light-dark(#fce6ee,#2e1520);--ok:light-dark(#2f7d4a,#6cc18a);--soon:light-dark(#a86a08,#e3a843);--paper:#fbfaf4;--sk:#26291f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0}
+h1{font:600 clamp(34px,6vw,52px)/1.05 Fraunces,Georgia,serif}
+h2{font:600 28px/1.15 Inter,system-ui,sans-serif;letter-spacing:-.01em}h3{font:600 22px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.01em}
+::selection{background:#f6c6d6;color:#18211b}
+input{accent-color:#1d4f37}
+body{font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+section{padding:40px 0 8px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="pencil" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="1" seed="3" result="g"/><feDisplacementMap in="SourceGraphic" in2="g" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="3" stroke="#26291f" stroke-width=".55"/></pattern>
+<linearGradient id="spathe" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#bcd38c"/><stop offset=".5" stop-color="#f2adc0"/><stop offset="1" stop-color="#ea86a5"/></linearGradient>
+<symbol id="i-water" viewBox="0 0 16 16"><path d="M8 1.5C8 1.5 3 7.2 3 10.2a5 5 0 0 0 10 0C13 7.2 8 1.5 8 1.5Z" fill="currentColor"/></symbol>
+<symbol id="i-cup" viewBox="0 0 16 16"><path d="M2 3h12l-3.4 10H5.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.4 7h7.2l-1.6 5H6Z" fill="currentColor"/></symbol>
+<symbol id="i-pinch" viewBox="0 0 16 16"><circle cx="4" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.6 10.2 12 2M10.4 10.2 4 2" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="i-wipe" viewBox="0 0 16 16"><path d="M2 14C2 6 7 2 14 2c0 8-4 12-12 12Z" fill="currentColor"/><path d="M2.5 13.5 10 6" stroke="var(--bg)" stroke-width="1.2"/></symbol>
+<symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.4" fill="currentColor"/><path d="M8 .8v2.4M8 12.8v2.4M.8 8h2.4M12.8 8h2.4M2.9 2.9l1.7 1.7M11.4 11.4l1.7 1.7M2.9 13.1l1.7-1.7M11.4 4.6l1.7-1.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+<symbol id="i-moon" viewBox="0 0 16 16"><path d="M10.5 1.5a6.5 6.5 0 1 0 4 11A5.5 5.5 0 0 1 10.5 1.5Z" fill="currentColor"/></symbol>
+<symbol id="i-humid" viewBox="0 0 16 16"><path d="M1.5 5c2-2 3.5 2 6.5 0s4.5 2 6.5 0M1.5 9c2-2 3.5 2 6.5 0s4.5 2 6.5 0M1.5 13c2-2 3.5 2 6.5 0s4.5 2 6.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 16 16"><path d="M2.5 8.5 6.2 12 13.5 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 16 16"><path d="M13.5 8A5.5 5.5 0 1 1 11 3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9.2 1.2 12.6 3 10.6 6.2Z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<style>
+.top{background:var(--green);color:#f3f6ef;padding-top:24px}
+.top .sub{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between;margin:6px 0 18px}
+#finding{font-size:18px;margin:0;max-width:60ch}
+#date{color:#c4d6c8;font-size:14px}
+.sill{background:var(--paper);border-radius:16px 16px 0 0;padding:10px 6px 0;box-shadow:0 -1px 0 rgba(0,0,0,.05)}
+#tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 2px}
+@media(min-width:900px){#tiles{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.tile{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--sk);padding:2px 4px 12px;border-radius:12px;transition:background .15s}
+.tile:hover{background:#f1efe5}.tile:active{background:#e9e6d8}
+.tile svg{width:100%;height:auto;display:block}
+.tile b{font:600 14px/1.25 Inter,system-ui,sans-serif;margin-top:-4px;text-align:center}
+.gauge{width:78%;height:8px;border-radius:6px;background:#e7e4d8;margin:7px 0 3px;overflow:hidden;border:1px solid #d8d4c5}
+.gauge i{display:block;height:100%;background:var(--c,#3f8a55);border-radius:6px;transition:width .25s cubic-bezier(.2,.8,.2,1),background-color .25s}
+.gauge.new{background:transparent;border:1px dashed #b9b4a2}
+.tile small{font-size:13px;color:#4b4f45;text-align:center}
+.ledge{height:22px;background:linear-gradient(176deg,transparent 46%,rgba(120,120,120,.18) 48%,transparent 52%),linear-gradient(183deg,transparent 60%,rgba(120,120,120,.14) 61.5%,transparent 64%),#f2f2ef;border-top:1px solid #dcdcd6;border-bottom:4px solid #d4d4cd}
+.cap{font-size:13px;color:#c4d6c8;padding:8px 0 14px}
+</style>
+<header class="top">
+ <div class="wrap">
+  <h1>Leafy Ledge</h1>
+  <div class="sub"><p id="finding">Loading the care log.</p><span id="date"></span></div>
+  <div class="sill"><div id="tiles"></div></div>
+  <div class="ledge" aria-hidden="true"></div>
+  <p class="cap">The thirst gauge fills as each plant approaches its next watering. Tap a sketch to open its care card.</p>
+ </div>
+</header>
+
+<style>
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 20px;margin-bottom:14px}
+.prog{flex:1 1 220px;max-width:340px}
+.prog span{font-size:14px;color:var(--mute)}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+#todo{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+#todo li{display:grid;grid-template-columns:46px 26px minmax(0,1fr);gap:4px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+#todo li.is-done .t{color:var(--mute)}#todo li.is-done .how{display:none}
+#todo li{align-items:start}#todo .ico{margin-top:11px}
+.ck{width:44px;height:44px;border-radius:12px;border:2px solid light-dark(#cfd5cb,#34423a);background:var(--card);cursor:pointer;display:grid;place-items:center;transition:background-color .15s,border-color .15s,transform .1s}
+.ck:hover{border-color:var(--ok)}.ck:active{transform:scale(.94)}
+.ck[aria-busy=true]{opacity:.6}
+.ck[aria-pressed=true]{background:var(--ok);border-color:var(--ok)}
+.ck[aria-pressed=true]::after{content:"";width:12px;height:20px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(42deg);animation:pop .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{transform:translateY(-2px) rotate(42deg) scale(.3);opacity:0}}
+#todo li.grp{display:block;padding:22px 0 6px;font-weight:600;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}
+#todo li.grp:first-child{padding-top:6px}
+#status{font-size:14px;color:var(--mute);margin:-6px 0 12px;min-height:21px}
+#status.err{color:var(--pink)}
+.ico{width:22px;height:22px;color:var(--green)}
+:root[data-theme=dark] .ico{color:#8fd1a8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ico{color:#8fd1a8}}
+.t{font-weight:600}
+.how{display:block;font-size:14px;color:var(--mute);font-weight:400;line-height:1.4;margin-top:2px}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:20px;white-space:nowrap;background:var(--card);color:var(--mute)}
+.chip.late{background:var(--pinkbg);color:var(--pink)}
+.chip.due{background:light-dark(#fbefd9,#33270f);color:var(--soon)}
+.chip.new,.chip.day{background:var(--card);color:var(--mute);font-weight:500}
+.chip.ok,.chip.done{color:var(--ok)}
+.chip.soon{color:var(--soon)}
+@media(max-width:520px){#todo li{grid-template-columns:46px minmax(0,1fr)}#todo .ico{display:none}}
+#todo .chip{margin-left:4px;vertical-align:1px;font-size:12px;padding:2px 8px}
+</style>
+<section id="today"><div class="wrap">
+ <div class="head"><h2 id="todayH">Today</h2><div class="prog"><span id="progT"></span><div class="bar"><i id="progB" style="width:0"></i></div></div></div>
+ <p id="status" role="status"></p>
+ <ul id="todo"></ul>
+</div></section>
+
+<style>
+.wk{display:grid;grid-template-columns:minmax(78px,1.4fr) repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.wk>div{padding:8px 4px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-items:center;min-height:46px}
+.wk .dh{flex-direction:column;gap:0;font-size:13px;color:var(--mute);background:var(--card);min-height:0}
+.wk .dh b{font-size:16px;color:var(--ink)}
+.wk .dh.now{background:var(--green);color:#cfe0d3}.wk .dh.now b{color:#fff}
+.wk .pn{justify-content:flex-start;padding-left:10px;font-weight:600;font-size:14px;line-height:1.2}
+.wk svg{width:18px;height:18px;color:var(--green)}
+.wk svg.late{color:var(--pink)}
+:root[data-theme=dark] .wk svg:not(.late){color:#8fd1a8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wk svg:not(.late){color:#8fd1a8}}
+.wk>div:nth-last-child(-n+8){border-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:10px 0 0}
+.legend span{display:inline-flex;gap:6px;align-items:center}.legend svg{width:16px;height:16px;color:var(--green)}
+.rh{margin-top:30px}
+.rh h3{font-size:20px;margin-bottom:10px}
+.rrow{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr);gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.rtrack{height:26px;border-radius:7px;background:var(--card);position:relative}
+.rtrack i{position:absolute;inset:0 auto 0 0;background:var(--green);border-radius:7px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-style:normal;font-weight:600;font-size:13px;white-space:nowrap}
+</style>
+<section id="week"><div class="wrap">
+ <div class="head"><h2>The next seven days</h2></div>
+ <div class="wk" id="wk"></div>
+ <div class="legend" id="legend"></div>
+ <div class="rh"><h3>Watering rhythm in winter</h3><div id="rhythm"></div><p class="how">Days between waterings with the heat on. A rule of thumb, not a timer: always feel the soil first.</p></div>
+</div></section>
+
+<style>
+#cards{display:grid;gap:22px}
+.card{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg);scroll-margin-top:16px}
+@media(min-width:780px){.card{grid-template-columns:300px minmax(0,1fr)}}
+@media(max-width:779px){.pic svg{max-width:210px}}
+.pic{background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 10px 6px;color:var(--sk)}
+.pic svg{width:100%;max-width:280px;height:auto}
+.info{padding:20px 18px 18px}
+.lat{font-style:italic;color:var(--mute);margin:2px 0 14px}
+.pet{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px;margin-bottom:14px}
+.pet.y{background:light-dark(#e3f2e8,#173022);color:var(--ok)}.pet.n{background:var(--pinkbg);color:var(--pink)}
+.mt{display:grid;grid-template-columns:96px 104px minmax(0,1fr);gap:4px 10px;align-items:center;font-size:14px;margin:6px 0}
+.mt b{display:flex;gap:6px;align-items:center;font-weight:600}.mt b svg{width:16px;height:16px;color:var(--green)}
+.dots{display:flex;gap:4px}.dots i{width:16px;height:10px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--green)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dots i.on{background:#5fae7f}}
+:root[data-theme=dark] .dots i.on{background:#5fae7f}
+@media(max-width:520px){.mt{grid-template-columns:92px minmax(0,1fr)}.mt span{grid-column:1/-1;color:var(--mute);margin-bottom:4px}}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 22px;margin:16px 0 6px;font-size:15px}
+.notes h4{margin:0 0 2px;font-size:14px;color:var(--mute);font-weight:600}
+.notes p{margin:0}
+.tasks{margin-top:14px;border-top:1px solid var(--line)}
+.task{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.task .ico{width:20px;height:20px}
+.task .lst{font-size:14px;color:var(--mute)}
+.task .ctl{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.task input{height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card)}
+.btn{height:44px;padding:0 16px;border-radius:10px;border:1px solid transparent;background:var(--green);color:#fff;font-weight:600;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:filter .15s,transform .1s}
+.btn:hover{filter:brightness(1.15)}.btn:active{transform:translateY(1px)}.btn[aria-busy=true]{opacity:.6;cursor:progress}
+.btn svg{width:16px;height:16px}
+.btn[aria-pressed=true]{background:var(--card);color:var(--ok);border-color:var(--ok)}
+</style>
+<section id="plants"><div class="wrap">
+ <div class="head"><h2>Care cards</h2></div>
+ <div id="cards"></div>
+</div></section>
+
+<style>
+.winter{background:var(--pinkbg);margin-top:40px;padding:40px 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;margin-top:20px}
+.figs b{display:block;font:600 40px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:var(--pink)}
+.figs p{margin:6px 0 0;font-size:15px}
+.pets{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
+</style>
+<section class="winter"><div class="wrap">
+ <h2>Winter on this sill</h2>
+ <div class="figs">
+  <div><b>9 h</b><p>Roughly the daylight you get this week. Keep blinds fully open all day; growth and colour depend on it.</p></div>
+  <div><b>40–60%</b><p>Target humidity. Furnace air often sits near 25%. Group the pots, add a pebble tray, or run a humidifier nearby.</p></div>
+  <div><b>−10°C</b><p>On nights this cold, glass chills the sill. Slide pots a hand-width back so no leaf touches the window.</p></div>
+  <div><b>March</b><p>When to resume fertilizer. Until then, water less and feed nothing; roots are resting.</p></div>
+ </div>
+ <div class="pets"><span class="pet y">Pet-safe: polka dot, urn plant, baby rubber plant, spider plant</span><span class="pet n">Keep away from pets: anthurium, dragon tree</span></div>
+</div></section>
+
+<footer><div class="wrap">
+ <p>Plants identified from your photo of the windowsill. Every pot sits in a cachepot, so tip out any water that collects 15 minutes after watering.</p>
+ <p id="sync">Saving on this device.</p>
+</div></footer>
+
+<script>
+{
+const INK='#26291f';let uid=0;
+const fx=n=>(+n).toFixed(1);
+const R=seed=>{let s=seed;return()=>(s=s*16807%2147483647)/2147483647};
+function blade(len,w,bend,prof){const P=[],N=28;
+ for(let i=0;i<=N;i++){const t=i/N,x=2*(1-t)*t*bend,y=-len*t,dx=2*bend*(1-2*t),dy=-len,l=Math.hypot(dx,dy),ww=w*Math.max(0,prof(t));P.push([x,y,(-dy/l)*ww,(dx/l)*ww])}
+ const A=P.map(p=>fx(p[0]+p[2])+','+fx(p[1]+p[3])),B=P.map(p=>fx(p[0]-p[2])+','+fx(p[1]-p[3])).reverse();
+ return{d:'M'+A.join(' L')+' L'+B.join(' L')+'Z',mid:`M0,0 Q${fx(bend)},${fx(-len/2)} 0,${fx(-len)}`}}
+const fillP=(d,c)=>`<path d="${d}" fill="${c}"/>`;
+const inkP=(d,sw=1)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${INK}" stroke-width=".4" opacity=".4" transform="translate(.7,-.5)"/>`;
+const clipped=(d,inner)=>{const id='cp'+(uid++);return `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">${inner}</g>`};
+const hatchR=(x,y,w,h,op)=>`<rect x="${fx(x)}" y="${fx(y)}" width="${fx(w)}" height="${fx(h)}" fill="url(#hatch)" opacity="${op}"/>`;
+const G=(x,y,a,s)=>`<g transform="translate(${fx(x)},${fx(y)}) rotate(${fx(a)})">${s}</g>`;
+const line=(d,c,w,o=1)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity="${o}"/>`;
+const bz=(t,a,b,c,d)=>(1-t)**3*a+3*(1-t)**2*t*b+3*(1-t)*t*t*c+t**3*d;
+
+function pot(cx,top,wt,wb,h,kind){
+ const L=cx-wt/2,Rt=cx+wt/2,bl=cx-wb/2,br=cx+wb/2,bot=top+h;
+ const d=`M${fx(L)},${fx(top)} C${fx(L+1)},${fx(top+h*.5)} ${fx(bl-1)},${fx(bot-6)} ${fx(bl)},${fx(bot)} Q${fx(cx)},${fx(bot+6)} ${fx(br)},${fx(bot)} C${fx(br+1)},${fx(bot-6)} ${fx(Rt-1)},${fx(top+h*.5)} ${fx(Rt)},${fx(top)} Z`;
+ let s=`<ellipse cx="${cx}" cy="${fx(bot+4)}" rx="${fx(wb*.8)}" ry="5" fill="${INK}" opacity=".12"/>`+fillP(d,'#f7f6f1');
+ let inner=hatchR(cx+wt*.16,top,wt*.5,h+8,.28)+hatchR(cx+wt*.32,top,wt*.3,h+8,.22)+hatchR(L,top,wt*.08,h+8,.12);
+ if(kind==='urn'){const y1=top+h*.34,y2=top+h*.62;let z='';for(let x=L;x<Rt;x+=10){z+=`<path d="M${fx(x)},${fx(y2)} L${fx(x+5)},${fx(y1)} L${fx(x+10)},${fx(y2)}Z" fill="#efc1ca" stroke="#c98a98" stroke-width=".6"/>`}
+  inner=z+line(`M${L},${fx(top+h*.2)} Q${cx},${fx(top+h*.24)} ${Rt},${fx(top+h*.2)}`,'#b58358',1.6)+line(`M${L},${fx(y1-2)} Q${cx},${fx(y1+1)} ${Rt},${fx(y1-2)}`,'#c98a98',.7)+inner}
+ s+=clipped(d,inner)+inkP(d);
+ s+=`<ellipse cx="${cx}" cy="${top}" rx="${fx(wt/2)}" ry="5.5" fill="#fbfaf6" stroke="${INK}" stroke-width="1"/>`;
+ if(kind==='inner')s+=`<ellipse cx="${cx}" cy="${fx(top+.6)}" rx="${fx(wt/2-3.5)}" ry="4.3" fill="#6f716c" stroke="${INK}" stroke-width=".6"/>`;
+ s+=`<ellipse cx="${cx}" cy="${fx(top+1.2)}" rx="${fx(wt/2-(kind==='inner'?6:4))}" ry="3.6" fill="#4a3a2e"/>`;
+ const r=R(cx*7+top);for(let i=0;i<9;i++)s+=`<circle cx="${fx(cx+(r()*2-1)*(wt/2-9))}" cy="${fx(top+(r()*2-1)*2)}" r=".8" fill="#f1eee4"/>`;
+ return s}
+
+function polka(){const r=R(11),cx=100,top=192;let s=pot(cx,top,72,54,52,'inner'),st='',lv=[];
+ for(let i=0;i<28;i++){const a=-84+r()*168,h=1-Math.abs(a)/95,bx=cx+Math.sin(a*Math.PI/180)*(12+r()*18),by=top-4-h*(16+r()*30);lv.push({a:a*.9+(r()-.5)*22,bx,by,len:22+r()*13,w:8+r()*4.5,b:(r()-.5)*7,i})}
+ lv.sort((p,q)=>p.by-q.by);
+ for(const L of lv)st+=line(`M${fx(cx+(L.bx-cx)*.25)},${top} Q${fx(cx+(L.bx-cx)*.6)},${fx(top-6)} ${fx(L.bx)},${fx(L.by)}`,'#6f9a56',1.3);
+ let out='';for(const L of lv){const q=R(97+L.i*131),{d,mid}=blade(L.len,L.w,L.b,t=>Math.pow(Math.sin(Math.PI*Math.min(1,t*.97+.03)),.7));
+  let sp='';for(let k=0;k<13;k++){const t=q(),yy=-L.len*t,xx=(q()*2-1)*L.w*Math.sin(Math.PI*t);sp+=`<circle cx="${fx(xx)}" cy="${fx(yy)}" r="${fx(.6+q()*1.9)}" fill="#4f8b4b" opacity=".85"/>`}
+  let v=line(mid,'#4f8b4b',.9);for(let k=1;k<4;k++){const t=k/4,yy=-L.len*t,ww=L.w*.75*Math.sin(Math.PI*t);v+=line(`M0,${fx(yy)} Q${fx(ww*.5)},${fx(yy-3)} ${fx(ww)},${fx(yy-6)} M0,${fx(yy)} Q${fx(-ww*.5)},${fx(yy-3)} ${fx(-ww)},${fx(yy-6)}`,'#4f8b4b',.6)}
+  out+=G(L.bx,L.by,L.a,fillP(d,'#eef1e3')+clipped(d,sp+v+hatchR(0,-L.len,L.w,L.len,.2))+inkP(d,.9))}
+ return s+st+out}
+
+const heartD=(len,w)=>`M0,0 C${fx(w*.35)},${fx(len*.18)} ${fx(w*1.05)},${fx(len*.12)} ${fx(w)},${fx(-len*.3)} C${fx(w*.95)},${fx(-len*.66)} ${fx(w*.32)},${fx(-len*.9)} 0,${fx(-len)} C${fx(-w*.32)},${fx(-len*.9)} ${fx(-w*.95)},${fx(-len*.66)} ${fx(-w)},${fx(-len*.3)} C${fx(-w*1.05)},${fx(len*.12)} ${fx(-w*.35)},${fx(len*.18)} 0,0Z`;
+function heartLeaf(len,w){const d=heartD(len,w);let v=line(`M0,2 Q${fx(w*.06)},${fx(-len*.5)} 0,${fx(-len*.97)}`,'#a8cf98',1.1);
+ for(const t of[.18,.4,.62]){const y=-len*t;for(const s of[1,-1])v+=line(`M0,${fx(y)} C${fx(s*w*.5)},${fx(y+2)} ${fx(s*w*.85)},${fx(y-len*.12)} ${fx(s*w*.42)},${fx(y-len*.36)}`,'#8fbf84',.8)}
+ v+=line(`M${fx(-w*.55)},${fx(-len*.2)} Q${fx(-w*.78)},${fx(-len*.5)} ${fx(-w*.32)},${fx(-len*.8)}`,'#ffffff',2.2,.35);
+ return fillP(d,'#2f6b3b')+clipped(d,v+hatchR(0,-len,w*1.2,len*1.4,.3))+inkP(d)}
+function spathe(len,w){const d=heartD(len,w);let v='';for(const k of[-.55,.55,-.25,.25])v+=line(`M0,0 Q${fx(w*k)},${fx(-len*.5)} 0,${fx(-len*.97)}`,'#d27593',.55);
+ const sp=`M0,-2 Q${fx(w*.12)},${fx(-len*.5)} ${fx(w*.32)},${fx(-len*.86)}`;
+ return fillP(d,'url(#spathe)')+clipped(d,v+hatchR(w*.2,-len,w,len*1.3,.18))+inkP(d)+line(sp,INK,5.4)+line(sp,'#f3cfa8',4)}
+function anth(){const r=R(23),cx=100,top=194;let s=pot(cx,top,68,52,54,'plain'),items=[];
+ for(const[dx,h,a]of[[-60,72,-122],[54,64,126],[-34,108,-150],[32,114,152],[-6,132,-172],[64,100,112],[-68,104,-108]])items.push({k:'l',x:cx+dx,y:top-h,a:a+(r()-.5)*10,len:42+r()*10,w:21+r()*5});
+ items.push({k:'s',x:cx-26,y:top-80,a:-36,len:30,w:16},{k:'s',x:cx+14,y:top-96,a:22,len:34,w:18});
+ items.sort((p,q)=>p.y-q.y);
+ let out='';for(const it of items){const bx=cx+(it.x-cx)*.15+(r()-.5)*6,pd=`M${fx(bx)},${top} C${fx(bx)},${fx(top-30)} ${fx(it.x)},${fx(it.y+30)} ${fx(it.x)},${fx(it.y)}`;
+  out+=line(pd,INK,3)+line(pd,'#4a7a45',2)+G(it.x,it.y,it.a,it.k==='l'?heartLeaf(it.len,it.w):spathe(it.len,it.w))}
+ return s+out}
+
+function urn(){const r=R(5),cx=100,top=196;let s=pot(cx,top,96,72,56,'urn');
+ const strap=t=>Math.sqrt(Math.max(0,1-t**7))*(1-.22*t);
+ const leaf=L=>{const{d,mid}=blade(L.len,L.w,L.b,strap);const bands=`<path d="${mid}" fill="none" stroke="#e3ebdf" stroke-width="${fx(L.w*2.4)}" stroke-dasharray="2.2 4.4" opacity=".72"/>`;
+  return G(cx+Math.sin(L.a*Math.PI/180)*7,top-2,L.a,fillP(d,L.c)+clipped(d,bands+line(mid,'#2c5737',.6,.6)+hatchR(0,-L.len,L.w*1.3,L.len,.24))+inkP(d))};
+ const lv=[];for(let i=0;i<14;i++){const a=-80+i*160/13+(r()-.5)*8;lv.push({a,len:(Math.abs(a)>48?74:96)+r()*28,w:12+r()*4,b:Math.sign(a||1)*(8+r()*16)*Math.min(1,Math.abs(a)/25),c:Math.abs(a)>40?'#4b7e55':'#5b9162'})}
+ lv.sort((p,q)=>Math.abs(p.a)-Math.abs(q.a));
+ const ctr=lv.filter(l=>Math.abs(l.a)<24),side=lv.filter(l=>Math.abs(l.a)>=24);
+ let out=ctr.map(leaf).join('')+side.map(leaf).join('');
+ const by=104,sd=`M${cx},${top-8} Q${cx+3},${(top+by)/2} ${cx},${by+12}`;
+ out+=line(sd,INK,10)+line(sd,'#ead1d8',8.4)+line(sd,'#ffffff',2,.5);
+ out+=`<ellipse cx="${cx}" cy="${by}" rx="15" ry="17" fill="#f3a9bf" stroke="${INK}"/>`;
+ const br=[];for(let j=0;j<44;j++){const ang=r()*300-150;br.push({ang,len:(22+r()*36)*(1-Math.abs(ang)/260),w:3.4+r()*1.9,x:cx+(r()-.5)*9,y:by+(r()-.5)*12,c:j%3?'#ef86a6':'#f7a8bf',z:r()})}
+ br.sort((p,q)=>p.z-q.z);
+ for(const b of br){const{d}=blade(b.len,b.w,(r()-.5)*5,t=>1-t**.85);out+=G(b.x,b.y,b.ang,fillP(d,b.c)+line(`M0,0 L0,${fx(-b.len*.8)}`,'#d0587d',.5,.7)+inkP(d,.7))}
+ for(let j=0;j<32;j++){const a=r()*Math.PI*2,rr=Math.sqrt(r())*14;out+=`<circle cx="${fx(cx+Math.cos(a)*rr)}" cy="${fx(by+Math.sin(a)*rr*1.1)}" r="${fx(1.3+r()*1.3)}" fill="${j%6?'#b52a63':'#5b4aa3'}" stroke="${INK}" stroke-width=".3"/>`}
+
+ out+=leaf({a:148,len:58,w:12.5,b:-18,c:'#5f9665'});
+ return s+out}
+
+function pep(){const r=R(31),cx=100,top=196;let s=pot(cx,top,66,52,52,'plain'),out='';
+ const leaf=(x,y,a,len,w,c)=>{const{d,mid}=blade(len,w,(r()-.5)*4,t=>Math.pow(Math.sin(Math.PI*Math.min(t,.999)),.5)*(.45+.6*t));
+  return G(x,y,a,line(`M0,0 L0,-5`,'#8a3c43',1.6)+G(0,-4,0,fillP(d,c)+clipped(d,line(mid,'#6f9c6c',.9,.8)+hatchR(0,-len,w*1.2,len,.3)+line(`M${fx(-w*.35)},${fx(-len*.3)} Q${fx(-w*.55)},${fx(-len*.58)} ${fx(-w*.22)},${fx(-len*.84)}`,'#ffffff',2.4,.4))+inkP(d)))};
+ for(const[dx,h]of[[-36,66],[-16,96],[4,114],[24,90],[42,62]]){const ex=cx+dx,ey=top-h,sx=cx+dx*.2,c=[sx,sx,ex-dx*.2,ex],v=[top,top-h*.4,ey+h*.3,ey],sd=`M${fx(sx)},${top} C${fx(c[1])},${fx(v[1])} ${fx(c[2])},${fx(v[2])} ${fx(ex)},${fx(ey)}`;
+  out+=line(sd,INK,3.2)+line(sd,'#8a3c43',2.2);
+  for(const[t,sdn]of[[.5,-1],[.76,1],[1,0]]){const px=bz(t,...c),py=bz(t,...v),ang=sdn?sdn*(48+r()*34):dx*.7+(r()-.5)*20;out+=leaf(px,py,ang,23+r()*9,12+r()*3.5,r()>.5?'#2d5e36':'#386d40')}}
+ return s+out}
+
+function drac(){const r=R(41),cx=100,top=196;let s=pot(cx,top,64,50,52,'inner'),out='';const L=[];
+ for(let i=0;i<28;i++){const a=(r()*2-1)*50;L.push({a,len:(62+r()*72)*(1-Math.abs(a)/130),w:3+r()*1.3,b:a*.5+(r()-.5)*14,z:r(),x:cx+(r()-.5)*8})}
+ L.sort((p,q)=>p.z-q.z);
+ const p=t=>1-Math.pow(t,1.3)*.94;
+ for(const l of L){const o=blade(l.len,l.w,l.b,p),m=blade(l.len,l.w*.72,l.b,p),g=blade(l.len,l.w*.42,l.b,p);out+=G(l.x,top-3,l.a,fillP(o.d,'#c4566b')+fillP(m.d,'#efe4c0')+fillP(g.d,'#5b8d4e')+inkP(o.d,.65))}
+ return s+out}
+
+function spider(){const r=R(53),cx=100,top=204;let s=pot(cx,top,58,46,44,'inner'),out='';const L=[];
+ for(let i=0;i<18;i++){const a=(r()*2-1)*74;L.push({a,len:38+r()*36,w:3+r()*.9,b:Math.sign(a||1)*(10+r()*20)*Math.min(1,Math.abs(a)/28),z:r(),x:cx+(r()-.5)*6})}
+ L.sort((p,q)=>p.z-q.z);
+ const p=t=>1-t*t*.96;
+ for(const l of L){const o=blade(l.len,l.w,l.b,p),m=blade(l.len,l.w*.42,l.b,p);out+=G(l.x,top-3,l.a,fillP(o.d,'#4f8c48')+fillP(m.d,'#f2efcf')+inkP(o.d,.65))}
+ return s+out}
+
+const PLANTS=[
+{id:'polka',name:'Polka dot plant',short:'Polka dot',latin:'Hypoestes phyllostachya, white form',draw:polka,lv:[4,4,4],
+ nd:['Bright, indirect. Colour fades in low light.','Keep evenly moist; wilts when dry, bounces back fast.','50% or more. Edges crisp in furnace air.'],
+ tasks:[{k:'water',l:'Water',every:4,how:'Top 1 cm dry to the touch. Water until it drains, then empty the cachepot.'},{k:'pinch',l:'Pinch tips',every:10,how:'Nip the top leaf pair on long stems to keep it bushy. Remove any flower spikes.'}],
+ winter:'Fastest drinker on the sill: the small pot and soft leaves dry out in 3 to 5 days with the heat on.',watch:'Leggy stems mean too little light; sudden collapse means thirst; crisp brown edges mean dry air.',pet:[1,'Non-toxic to cats and dogs']},
+{id:'anth',name:'Anthurium',short:'Anthurium',latin:'Anthurium andraeanum, pink and green form',draw:anth,lv:[4,3,5],
+ nd:['Bright, indirect. No hot direct sun.','When the top 2 to 3 cm are dry.','60% or more for lasting blooms.'],
+ tasks:[{k:'water',l:'Water',every:7,how:'Top 2 to 3 cm dry. Room-temperature water, drain fully, never leave it standing in water.'},{k:'wipe',l:'Wipe leaves',every:14,how:'Wipe both sides of each leaf with a damp cloth. Dust blocks light and hides spider mites.'}],
+ winter:'Snip faded spathes at the base of their stem so new ones form. Keep it above 15°C and away from cold glass.',watch:'Yellow lower leaves mean too wet; brown tips mean dry air; fine webbing under leaves means mites.',pet:[0,'Toxic to cats and dogs if chewed']},
+{id:'urn',name:'Urn plant',short:'Urn plant',latin:'Aechmea fasciata, a bromeliad',draw:urn,lv:[4,2,4],
+ nd:['Bright, indirect; gentle morning sun is fine.','Into the central cup; soil only barely moist.','50% or more.'],
+ tasks:[{k:'cup',l:'Refresh the cup',every:10,how:'Tip out the old water from the central cup and refill about a quarter full with filtered, distilled or rain water.'},{k:'water',l:'Moisten soil',every:14,how:'A small splash on the soil only. It should never stay soggy.'}],
+ winter:'On a cold sill, keep the cup shallow, or empty it on the coldest nights, to prevent rot. The pink bloom lasts for months.',watch:'After flowering the mother plant slowly declines: that is normal. Pups appear at the base; separate them once they are a third of her size.',pet:[1,'Non-toxic to cats and dogs']},
+{id:'pep',name:'Baby rubber plant',short:'Peperomia',latin:'Peperomia obtusifolia',draw:pep,lv:[3,2,2],
+ nd:['Medium to bright, indirect.','When the top half of the soil is dry.','Normal room air is fine.'],
+ tasks:[{k:'water',l:'Water',every:12,how:'Let the top half of the soil dry. Squeeze the nursery pot: if it flexes easily, water and drain fully.'},{k:'wipe',l:'Wipe leaves',every:21,how:'A damp cloth keeps the thick leaves glossy and breathing.'}],
+ winter:'Overwatering is the main risk in winter. When in doubt, wait three more days.',watch:'Soft stems or black at the base mean too wet; wrinkled leaves mean too dry.',pet:[1,'Non-toxic to cats and dogs']},
+{id:'drac',name:'Dragon tree',short:'Dragon tree',latin:'Dracaena marginata, tricolour form',draw:drac,lv:[3,2,3],
+ nd:['Bright, indirect keeps the pink edges vivid.','When the top half of the soil is dry.','Average to moderate.'],
+ tasks:[{k:'water',l:'Water',every:12,how:'Top half dry. Use filtered or rain water: it is sensitive to fluoride, which browns the leaf tips.'},{k:'tips',l:'Trim brown tips',every:30,how:'Clean scissors, following the leaf shape and leaving a sliver of brown.'}],
+ winter:'Expect a few lower leaves to yellow and drop each winter. That is normal shedding, not a problem.',watch:'Many brown tips point to fluoride or dry air; a soft trunk base means overwatering.',pet:[0,'Toxic to cats and dogs']},
+{id:'spider',name:'Spider plant',short:'Spider plant',latin:'Chlorophytum comosum',draw:spider,lv:[3,3,3],
+ nd:['Bright, indirect; tolerates less.','When the top 2 to 3 cm are dry.','Average.'],
+ tasks:[{k:'water',l:'Water',every:7,how:'Top 2 to 3 cm dry. Filtered water keeps the tips green.'}],
+ winter:'Grows slowly now. It will likely want a bigger pot in spring once roots fill this one.',watch:'Brown tips mean fluoride or dry air; pale, washed-out leaves mean too little light.',pet:[1,'Non-toxic to cats and dogs']}];
+const SILL={id:'sill',name:'The sill',short:'Whole sill',tasks:[
+ {k:'blinds',l:'Open the blinds fully',every:1,how:'Short winter days: every hour of light counts. Close them at dusk to hold warmth.'},
+ {k:'night',l:'Check the glass tonight',every:1,how:'On very cold nights, slide pots back so no leaf touches the window.'},
+ {k:'humid',l:'Check humidity',every:1,how:'Aim for 40 to 60%. Group pots or use a pebble tray if it is low.'},
+ {k:'rotate',l:'Quarter-turn every pot',every:7,how:'Everything leans toward the window; turning keeps growth even.'},
+ {k:'pests',l:'Look under leaves for pests',every:14,how:'Check for webbing, sticky spots or tiny moving dots, especially on the anthurium.'}]};
+const ICO={water:'water',cup:'cup',pinch:'pinch',tips:'pinch',wipe:'wipe',blinds:'sun',night:'moon',humid:'humid',rotate:'rotate',pests:'wipe',check:'check'};
+const ic=(k,c='ico')=>`<svg class="${c}" aria-hidden="true"><use href="#i-${ICO[k]}"/></svg>`;
+const SVG=p=>`<svg viewBox="0 0 200 262" role="img" aria-label="Pencil sketch of the ${p.name.toLowerCase()}"><g filter="url(#pencil)">${p.svg}</g></svg>`;
+PLANTS.forEach(p=>{p.svg=p.draw()});
+
+const S={};
+try{Object.assign(S,JSON.parse(localStorage.getItem('sill-care-v1')||'{}'))}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem('sill-care-v1',JSON.stringify(S))}catch(e){}};
+const ok=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)?s:'';
+const TD=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const dn=s=>{const[y,m,d]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
+const fd=n=>new Date(n*864e5).toLocaleDateString('en-CA',{month:'short',day:'numeric',timeZone:'UTC'});
+const last=(p,k)=>ok(S[p]?.[k]);
+const until=(p,t)=>{const l=last(p,t.k);return l?dn(l)+t.every-dn(TD()):null};
+function stat(p,t){const u=until(p,t);if(last(p,t.k)===TD())return['done','Done today'];if(t.every===1)return['day','Daily'];if(u===null)return['new','Not logged yet'];if(u<0)return['late',`${-u} day${u===-1?'':'s'} late`];if(u===0)return['due','Due today'];return[u===1?'soon':'ok',u===1?'Tomorrow':`In ${u} days`]}
+const ALL=[...PLANTS,SILL];
+let db=null;
+
+function tiles(){document.getElementById('tiles').innerHTML=PLANTS.map(p=>`<a class="tile" href="#${p.id}">${SVG(p)}<b>${p.short}</b><span class="gauge"><i id="g-${p.id}"></i></span><small id="gl-${p.id}"></small></a>`).join('')}
+function cards(){document.getElementById('cards').innerHTML=PLANTS.map(p=>`<article class="card" id="${p.id}">
+ <div class="pic">${SVG(p)}</div>
+ <div class="info"><h3>${p.name}</h3><p class="lat">${p.latin}</p><span class="pet ${p.pet[0]?'y':'n'}">${p.pet[1]}</span>
+ ${['Light','Water','Humidity'].map((n,i)=>`<div class="mt"><b>${ic(['blinds','water','humid'][i],'')}${n}</b><div class="dots" aria-label="${p.lv[i]} of 5">${[1,2,3,4,5].map(j=>`<i class="${j<=p.lv[i]?'on':''}"></i>`).join('')}</div><span>${p.nd[i]}</span></div>`).join('')}
+ <div class="notes"><div><h4>This winter</h4><p>${p.winter}</p></div><div><h4>Watch for</h4><p>${p.watch}</p></div></div>
+ <div class="tasks" id="ct-${p.id}"></div></div></article>`).join('')}
+
+function render(){
+ const td=TD(),tn=dn(td);
+ document.getElementById('date').textContent=new Date().toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'});
+ document.getElementById('todayH').textContent='Today, '+new Date().toLocaleDateString('en-CA',{weekday:'long'});
+ for(const p of PLANTS){const t=p.tasks[0],u=until(p.id,t),[c,l]=stat(p.id,t);const g=document.getElementById('g-'+p.id);
+  const f=u===null?0:Math.max(0,Math.min(1,1-u/t.every));g.style.width=(u===null?0:Math.max(6,f*100))+'%';g.parentNode.classList.toggle('new',u===null);
+  g.style.setProperty('--c',u===null?'#c9c5b5':f>=1?'#d6457a':f>=.7?'#d39a2c':'#3f8a55');
+  document.getElementById('gl-'+p.id).textContent=u===null?'Not logged yet':last(p.id,t.k)===td?(t.k==='cup'?'Cup refreshed today':'Watered today'):u<=0?(t.k==='cup'?'Refresh cup today':'Water today'):`${t.k==='cup'?'Cup':'Water'} in ${u} day${u===1?'':'s'}`}
+ const items=[];for(const p of ALL)for(const t of p.tasks){const[c,l]=stat(p.id,t);if(c!=='ok'&&c!=='soon')items.push({p,t,c,l,o:c==='late'?0:c==='done'?3:t.every===1?2:1})}
+  const done=items.filter(i=>i.c==='done').length;
+ document.getElementById('progT').textContent=`${done} of ${items.length} done`;
+ document.getElementById('progB').style.width=(items.length?done/items.length*100:0)+'%';
+ const row=i=>`<li class="${i.c==='done'?'is-done':''}"><button class="ck" data-p="${i.p.id}" data-k="${i.t.k}" aria-pressed="${i.c==='done'}" aria-label="Mark ${i.t.l} done"></button>${ic(i.t.k)}<span class="t">${i.t.l}${i.p.id==='sill'?'':' · '+i.p.short} <span class="chip ${i.c}">${i.l}</span><span class="how">${i.t.how}</span></span></li>`;
+ const pl=items.filter(i=>i.p.id!=='sill'),sl=items.filter(i=>i.p.id==='sill');
+ document.getElementById('todo').innerHTML=(pl.length?'<li class="grp">Plants</li>'+pl.map(row).join(''):'<li class="grp">Plants: nothing due today</li>')+(sl.length?'<li class="grp">Sill routine</li>'+sl.map(row).join(''):'');
+ const waterDue=PLANTS.filter(p=>{const[c]=stat(p.id,p.tasks[0]);return c==='due'||c==='late'}),logged=PLANTS.some(p=>last(p.id,p.tasks[0].k));
+ const nm=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+ document.getElementById('finding').textContent=!logged?'Nothing logged yet. Feel each pot’s soil today and tick what you water; the schedule builds itself from there.':waterDue.length?`${nm(waterDue.map(p=>p.short))} ${waterDue.length>1?'need':'needs'} attention today.`:'Every plant is watered. Next up: '+(()=>{const n=PLANTS.map(p=>[p,until(p.id,p.tasks[0])]).filter(x=>x[1]!==null).sort((a,b)=>a[1]-b[1])[0];return n?`${n[0].short} in ${n[1]} day${n[1]===1?'':'s'}.`:'nothing.'})();
+ let w='<div class="dh">&nbsp;</div>';for(let i=0;i<7;i++){const d=new Date((tn+i)*864e5);w+=`<div class="dh ${i?'':'now'}">${d.toLocaleDateString('en-CA',{weekday:'short',timeZone:'UTC'})}<b>${d.getUTCDate()}</b></div>`}
+ for(const p of ALL){w+=`<div class="pn">${p.short}</div>`;const cells=Array.from({length:7},()=>[]);
+  for(const t of p.tasks){if(t.every===1){if(p.id==='sill')continue}const u=until(p.id,t),late=u!==null&&u<0;let s=u===null?0:Math.max(0,u);for(;s<7;s+=t.every)cells[s].push(ic(t.k,s===0&&late?'late':''))}
+  w+=cells.map(c=>`<div>${c.join('')}</div>`).join('')}
+ document.getElementById('wk').innerHTML=w;
+ for(const p of PLANTS){document.getElementById('ct-'+p.id).innerHTML=p.tasks.map(t=>{const l=last(p.id,t.k),[c,s]=stat(p.id,t),dt=l===td;
+  return `<div class="task">${ic(t.k)}<div><b>${t.l}</b> <span class="chip ${c}">${s}</span><div class="lst">Every ${t.every} days · last: ${l?fd(dn(l))+(dt?' (today)':` (${tn-dn(l)} days ago)`):'not logged'}</div><span class="how">${t.how}</span></div><span></span>
+  <div class="ctl"><button class="btn" data-p="${p.id}" data-k="${t.k}" aria-pressed="${dt}" aria-label="${dt?'Undo: ':'Mark done today: '}${t.l}">${dt?ic('check','')+'Done today':'Mark done today'}</button><label class="lst">Did it earlier? <input type="date" id="d-${p.id}-${t.k}" data-p="${p.id}" data-k="${t.k}" value="${l}" max="${td}"></label></div></div>`}).join('')}
+}
+function statics(){
+ document.getElementById('legend').innerHTML=[['water','Water'],['cup','Refresh urn cup'],['pinch','Pinch or trim'],['wipe','Wipe or inspect'],['rotate','Turn pots']].map(([k,l])=>`<span><svg aria-hidden="true"><use href="#i-${k}"/></svg>${l}</span>`).join('');
+ const mx=14;document.getElementById('rhythm').innerHTML=PLANTS.map(p=>{const t=p.tasks[0];return `<div class="rrow"><span>${p.short}</span><div class="rtrack"><i style="width:${Math.max(22,t.every/mx*100)}%">${t.every} days</i></div></div>`}).join('');
+}
+async function setTask(p,k,val){const o={...(S[p]||{})};if(val===null){o[k]=ok(o[k+'_p']);o[k+'_p']=''}else{if(o[k]!==val)o[k+'_p']=ok(o[k]);o[k]=val}
+ S[p]=o;saveLocal();render();const st=document.getElementById('status');st.className='';
+ if(!db){st.textContent='Saved on this device.';return}
+ st.textContent='Saving…';try{await db.doc('care/'+p).set(o);st.textContent='Saved to the shared log.'}catch(e){st.className='err';st.textContent='Could not reach the shared log. Saved on this device; it will sync next time you tick something.'}}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;const p=b.dataset.p,k=b.dataset.k;setTask(p,k,last(p,k)===TD()?null:TD())});
+document.addEventListener('change',e=>{const i=e.target;if(i.type!=='date'||!i.dataset.p)return;const v=ok(i.value);if(v&&dn(v)<=dn(TD()))setTask(i.dataset.p,i.dataset.k,v)});
+tiles();cards();statics();render();
+setInterval(()=>{const now=TD();if(now!==window.__d){window.__d=now;render()}},60000);window.__d=TD();
+(async()=>{try{db=await window.claude?.use?.('db')}catch(e){db=null}
+ if(!db)return;
+ try{db.collection('care').onSnapshot(snap=>{for(const d of snap.docs){const v=d.data();const o={};for(const k in v)if(ok(v[k])||v[k]==='')o[k]=v[k];S[d.id]=o}saveLocal();render();document.getElementById('sync').textContent='Synced: anyone you share this page with sees the same care log.'},()=>{})}catch(e){}})();
+}
+</script>
+</body>
+</html>
