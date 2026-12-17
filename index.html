@@ -186,7 +186,7 @@ button,input{font:inherit;color:inherit}
  <div class="head"><h2>The next seven days</h2></div>
  <div class="wk" id="wk"></div>
  <div class="legend" id="legend"></div>
- <div class="rh"><h3>Watering rhythm in winter</h3><div id="rhythm"></div><p class="how">Days between waterings with the heat on. A rule of thumb, not a timer: always feel the soil first.</p></div>
+ <div class="rh"><h3>Watering rhythm in winter</h3><p class="how" style="margin:-4px 0 10px">Easy batching: water everything weekly on the same day, skip the peperomia and dragon tree every other week, and give the polka dot an extra drink midweek.</p><div id="rhythm"></div><p class="how">Days between waterings with the heat on. A rule of thumb, not a timer: always feel the soil first.</p></div>
 </div></section>
 
 <style>
@@ -233,6 +233,7 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 </style>
 <section class="winter"><div class="wrap">
  <h2>Winter on this sill</h2>
+ <p style="max-width:62ch;margin:8px 0 0">Set these up once and skip the daily fuss: blinds open, pots grouped together (a pebble tray helps), and a hand-width back from the glass. After that, watering and a weekly once-over cover almost everything.</p>
  <div class="figs">
   <div><b>9 h</b><p>Roughly the daylight you get this week. Keep blinds fully open all day; growth and colour depend on it.</p></div>
   <div><b>40–60%</b><p>Target humidity. Furnace air often sits near 25%. Group the pots, add a pebble tray, or run a humidifier nearby.</p></div>
@@ -348,35 +349,31 @@ function spider(){const r=R(53),cx=100,top=204;let s=pot(cx,top,58,46,44,'inner'
 const PLANTS=[
 {id:'polka',name:'Polka dot plant',short:'Polka dot',latin:'Hypoestes phyllostachya, white form',draw:polka,lv:[4,4,4],
  nd:['Bright, indirect. Colour fades in low light.','Keep evenly moist; wilts when dry, bounces back fast.','50% or more. Edges crisp in furnace air.'],
- tasks:[{k:'water',l:'Water',every:4,how:'Top 1 cm dry to the touch. Water until it drains, then empty the cachepot.'},{k:'pinch',l:'Pinch tips',every:10,how:'Nip the top leaf pair on long stems to keep it bushy. Remove any flower spikes.'}],
+ tasks:[{k:'water',l:'Water',every:4,how:'Top 1 cm dry? Water until it drains, then tip out the cachepot. It wilts dramatically when thirsty and bounces back within hours, so a missed day is fine.'}],
  winter:'Fastest drinker on the sill: the small pot and soft leaves dry out in 3 to 5 days with the heat on.',watch:'Leggy stems mean too little light; sudden collapse means thirst; crisp brown edges mean dry air.',pet:[1,'Non-toxic to cats and dogs']},
 {id:'anth',name:'Anthurium',short:'Anthurium',latin:'Anthurium andraeanum, pink and green form',draw:anth,lv:[4,3,5],
  nd:['Bright, indirect. No hot direct sun.','When the top 2 to 3 cm are dry.','60% or more for lasting blooms.'],
- tasks:[{k:'water',l:'Water',every:7,how:'Top 2 to 3 cm dry. Room-temperature water, drain fully, never leave it standing in water.'},{k:'wipe',l:'Wipe leaves',every:14,how:'Wipe both sides of each leaf with a damp cloth. Dust blocks light and hides spider mites.'}],
+ tasks:[{k:'water',l:'Water',every:7,how:'Top 2 to 3 cm dry? Water until it drains, then tip out the cachepot. Never leave it standing in water.'}],
  winter:'Snip faded spathes at the base of their stem so new ones form. Keep it above 15°C and away from cold glass.',watch:'Yellow lower leaves mean too wet; brown tips mean dry air; fine webbing under leaves means mites.',pet:[0,'Toxic to cats and dogs if chewed']},
 {id:'urn',name:'Urn plant',short:'Urn plant',latin:'Aechmea fasciata, a bromeliad',draw:urn,lv:[4,2,4],
  nd:['Bright, indirect; gentle morning sun is fine.','Into the central cup; soil only barely moist.','50% or more.'],
- tasks:[{k:'cup',l:'Refresh the cup',every:10,how:'Tip out the old water from the central cup and refill about a quarter full with filtered, distilled or rain water.'},{k:'water',l:'Moisten soil',every:14,how:'A small splash on the soil only. It should never stay soggy.'}],
+ tasks:[{k:'cup',l:'Refresh the cup',every:7,how:'Tip out the old water and refill the central cup a quarter full, ideally with filtered water. The soil barely needs anything: a small splash once a month.'}],
  winter:'On a cold sill, keep the cup shallow, or empty it on the coldest nights, to prevent rot. The pink bloom lasts for months.',watch:'After flowering the mother plant slowly declines: that is normal. Pups appear at the base; separate them once they are a third of her size.',pet:[1,'Non-toxic to cats and dogs']},
 {id:'pep',name:'Baby rubber plant',short:'Peperomia',latin:'Peperomia obtusifolia',draw:pep,lv:[3,2,2],
  nd:['Medium to bright, indirect.','When the top half of the soil is dry.','Normal room air is fine.'],
- tasks:[{k:'water',l:'Water',every:12,how:'Let the top half of the soil dry. Squeeze the nursery pot: if it flexes easily, water and drain fully.'},{k:'wipe',l:'Wipe leaves',every:21,how:'A damp cloth keeps the thick leaves glossy and breathing.'}],
+ tasks:[{k:'water',l:'Water',every:14,how:'Only if the top half of the soil is dry. When in doubt, skip it: overwatering is the only real way to lose this one.'}],
  winter:'Overwatering is the main risk in winter. When in doubt, wait three more days.',watch:'Soft stems or black at the base mean too wet; wrinkled leaves mean too dry.',pet:[1,'Non-toxic to cats and dogs']},
 {id:'drac',name:'Dragon tree',short:'Dragon tree',latin:'Dracaena marginata, tricolour form',draw:drac,lv:[3,2,3],
  nd:['Bright, indirect keeps the pink edges vivid.','When the top half of the soil is dry.','Average to moderate.'],
- tasks:[{k:'water',l:'Water',every:12,how:'Top half dry. Use filtered or rain water: it is sensitive to fluoride, which browns the leaf tips.'},{k:'tips',l:'Trim brown tips',every:30,how:'Clean scissors, following the leaf shape and leaving a sliver of brown.'}],
+ tasks:[{k:'water',l:'Water',every:14,how:'Only if the top half of the soil is dry. Filtered water if you have it, to keep the leaf tips from browning.'}],
  winter:'Expect a few lower leaves to yellow and drop each winter. That is normal shedding, not a problem.',watch:'Many brown tips point to fluoride or dry air; a soft trunk base means overwatering.',pet:[0,'Toxic to cats and dogs']},
 {id:'spider',name:'Spider plant',short:'Spider plant',latin:'Chlorophytum comosum',draw:spider,lv:[3,3,3],
  nd:['Bright, indirect; tolerates less.','When the top 2 to 3 cm are dry.','Average.'],
- tasks:[{k:'water',l:'Water',every:7,how:'Top 2 to 3 cm dry. Filtered water keeps the tips green.'}],
+ tasks:[{k:'water',l:'Water',every:7,how:'Top 2 to 3 cm dry? Water and drain. Very forgiving.'}],
  winter:'Grows slowly now. It will likely want a bigger pot in spring once roots fill this one.',watch:'Brown tips mean fluoride or dry air; pale, washed-out leaves mean too little light.',pet:[1,'Non-toxic to cats and dogs']}];
 const SILL={id:'sill',name:'The sill',short:'Whole sill',tasks:[
- {k:'blinds',l:'Open the blinds fully',every:1,how:'Short winter days: every hour of light counts. Close them at dusk to hold warmth.'},
- {k:'night',l:'Check the glass tonight',every:1,how:'On very cold nights, slide pots back so no leaf touches the window.'},
- {k:'humid',l:'Check humidity',every:1,how:'Aim for 40 to 60%. Group pots or use a pebble tray if it is low.'},
- {k:'rotate',l:'Quarter-turn every pot',every:7,how:'Everything leans toward the window; turning keeps growth even.'},
- {k:'pests',l:'Look under leaves for pests',every:14,how:'Check for webbing, sticky spots or tiny moving dots, especially on the anthurium.'}]};
-const ICO={water:'water',cup:'cup',pinch:'pinch',tips:'pinch',wipe:'wipe',blinds:'sun',night:'moon',humid:'humid',rotate:'rotate',pests:'wipe',check:'check'};
+ {k:'weekly',l:'Weekly two-minute once-over',every:7,how:'Give every pot a quarter turn, glance under the leaves for webbing or sticky spots, and pinch back any leggy polka dot stems.'}]};
+const ICO={weekly:'rotate',water:'water',cup:'cup',pinch:'pinch',tips:'pinch',wipe:'wipe',blinds:'sun',night:'moon',humid:'humid',rotate:'rotate',pests:'wipe',check:'check'};
 const ic=(k,c='ico')=>`<svg class="${c}" aria-hidden="true"><use href="#i-${ICO[k]}"/></svg>`;
 const SVG=p=>`<svg viewBox="0 0 200 262" role="img" aria-label="Pencil sketch of the ${p.name.toLowerCase()}"><g filter="url(#pencil)">${p.svg}</g></svg>`;
 PLANTS.forEach(p=>{p.svg=p.draw()});
@@ -432,7 +429,7 @@ function render(){
   <div class="ctl"><button class="btn" data-p="${p.id}" data-k="${t.k}" aria-pressed="${dt}" aria-label="${dt?'Undo: ':'Mark done today: '}${t.l}">${dt?ic('check','')+'Done today':'Mark done today'}</button><label class="lst">Did it earlier? <input type="date" id="d-${p.id}-${t.k}" data-p="${p.id}" data-k="${t.k}" value="${l}" max="${td}"></label></div></div>`}).join('')}
 }
 function statics(){
- document.getElementById('legend').innerHTML=[['water','Water'],['cup','Refresh urn cup'],['pinch','Pinch or trim'],['wipe','Wipe or inspect'],['rotate','Turn pots']].map(([k,l])=>`<span><svg aria-hidden="true"><use href="#i-${k}"/></svg>${l}</span>`).join('');
+ document.getElementById('legend').innerHTML=[['water','Water'],['cup','Refresh urn cup'],['rotate','Weekly once-over']].map(([k,l])=>`<span><svg aria-hidden="true"><use href="#i-${k}"/></svg>${l}</span>`).join('');
  const mx=14;document.getElementById('rhythm').innerHTML=PLANTS.map(p=>{const t=p.tasks[0];return `<div class="rrow"><span>${p.short}</span><div class="rtrack"><i style="width:${Math.max(22,t.every/mx*100)}%">${t.every} days</i></div></div>`}).join('');
 }
 async function setTask(p,k,val){const o={...(S[p]||{})};if(val===null){o[k]=ok(o[k+'_p']);o[k+'_p']=''}else{if(o[k]!==val)o[k+'_p']=ok(o[k]);o[k]=val}
