@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d4f37">
 <title>Jess’s Leafy Ledge</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -42,6 +43,9 @@ button,input{font:inherit;color:inherit}
 <symbol id="i-check" viewBox="0 0 16 16"><path d="M2.5 8.5 6.2 12 13.5 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-rotate" viewBox="0 0 16 16"><path d="M13.5 8A5.5 5.5 0 1 1 11 3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9.2 1.2 12.6 3 10.6 6.2Z" fill="currentColor"/></symbol>
 <symbol id="i-can" viewBox="0 0 16 16"><path d="M4 6h7l-.6 7H4.6Z" fill="currentColor"/><path d="M5.5 6c.3-2.6 3.7-2.6 4 0M11 7.5c1.8 0 1.8 3.6 0 3.6M4.4 9.5 1.2 6.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M.4 5.6l1.8-1.2.9 2.2Z" fill="currentColor"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 16 16"><path d="M3 13C3 6 7.5 2.5 14 2.5 14 9 10.5 13.5 3.5 13.5" fill="currentColor"/><path d="M2 14.5 9 7.5" stroke="var(--bg)" stroke-width="1.3" stroke-linecap="round"/></symbol>
+<symbol id="i-cal" viewBox="0 0 16 16"><rect x="1.8" y="3" width="12.4" height="11" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 6.6h12.4M5 1.6v2.6M11 1.6v2.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="5.3" cy="9.8" r="1.1" fill="currentColor"/><circle cx="8" cy="9.8" r="1.1" fill="currentColor"/></symbol>
+<symbol id="i-list" viewBox="0 0 16 16"><path d="M1.8 4.2 3 5.4 5.2 3M1.8 10.2 3 11.4l2.2-2.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 4.4h6.7M7.5 10.4h6.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
 <symbol id="i-x" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
 </defs></svg>
 
@@ -142,6 +146,36 @@ body:not([data-view=cards]) #deckWrap{display:none}
 .ddots{display:flex;gap:7px}.ddots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.28);transition:background-color .3s,transform .3s}.ddots i.on{background:#fff;transform:scale(1.35)}
 #deckCount{text-align:center;color:#c4d6c8;font-size:14px;margin:10px 0 0}
 </style>
+<style>
+/* app shell: card stack home + glass tab bar */
+.top .sub{display:none}
+.top{padding-top:calc(14px + env(safe-area-inset-top))}
+.top h1{font-size:clamp(28px,4.4vw,40px);text-align:center;padding-bottom:4px}
+body:not([data-tab=plants]) .top{padding-bottom:14px}
+body[data-tab=plants]{background:var(--green)}
+body[data-tab=plants] .top{min-height:100dvh;display:flex;flex-direction:column}
+body[data-tab=plants] .top>.wrap{flex:1;display:flex;flex-direction:column;width:100%}
+body:not([data-tab=plants]) #deckWrap{display:none!important}
+#deckWrap{flex:1;display:flex;flex-direction:column;padding:0 0 calc(92px + env(safe-area-inset-bottom))}
+.deck{flex:1;height:auto!important;min-height:380px;width:min(100%,520px)!important;margin:46px auto 0!important}
+@media(max-width:520px){.wk{grid-template-columns:minmax(84px,1.5fr) repeat(7,minmax(0,1fr))!important}.wk>div{padding:8px 1px}.wk .dh{font-size:11px}.wk .dh b{font-size:14px}.wk .pn{padding-left:8px!important}.wk svg{width:15px;height:15px}}
+.deck-nav{margin-top:14px!important}
+#deckCount{margin:6px 0 0!important}
+[data-pane]{display:none}
+body[data-tab=today] [data-pane=today],body[data-tab=week] [data-pane=week],body[data-tab=tips] [data-pane=tips]{display:block}
+[data-pane]{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+[data-pane=tips] .winter{margin-top:0}
+[data-pane=tips] footer{padding-bottom:0}
+.gnav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;gap:2px;padding:6px;border-radius:999px;background:light-dark(rgba(255,255,255,.6),rgba(28,38,32,.55));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid light-dark(rgba(255,255,255,.75),rgba(255,255,255,.14));box-shadow:0 12px 34px rgba(0,0,0,.24),inset 0 1px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.12))}
+.gnav button{position:relative;z-index:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:72px;height:54px;border-radius:999px;color:light-dark(#435047,#c3cfc7);font:600 11px/1 Inter,system-ui,sans-serif;cursor:pointer;transition:color .25s,transform .12s;-webkit-tap-highlight-color:transparent}
+.gnav button:active{transform:scale(.92)}
+.gnav button svg{width:22px;height:22px}
+.gnav button[aria-current=page]{color:light-dark(#1d4f37,#ffffff)}
+.gind{position:absolute;top:6px;left:6px;width:72px;height:54px;border-radius:999px;background:light-dark(rgba(29,79,55,.13),rgba(255,255,255,.16));transition:transform .5s cubic-bezier(.3,1.35,.45,1)}
+.badge{position:absolute;top:5px;right:14px;min-width:17px;height:17px;border-radius:9px;background:#d6457a;color:#fff;font:700 10px/17px Inter,system-ui,sans-serif;padding:0 5px;text-align:center}
+.badge:empty{display:none}
+@media(max-width:360px){.gnav button{width:64px}.gind{width:64px}}
+</style>
 <header class="top">
  <div class="wrap">
   <h1>Jess’s Leafy Ledge</h1>
@@ -187,14 +221,17 @@ body:not([data-view=cards]) #deckWrap{display:none}
 @media(max-width:520px){#todo li{grid-template-columns:46px minmax(0,1fr)}#todo .ico{display:none}}
 #todo .chip{margin-left:4px;vertical-align:1px;font-size:12px;padding:2px 8px}
 </style>
-<section id="today"><div class="wrap">
+<section id="today" data-pane="today"><div class="wrap">
  <div class="head"><h2 id="todayH">Today</h2><div class="prog"><span id="progT"></span><div class="bar"><i id="progB" style="width:0"></i></div></div></div>
  <p id="status" role="status"></p>
  <ul id="todo"></ul>
 </div></section>
 
 <style>
-.wk{display:grid;grid-template-columns:minmax(78px,1.4fr) repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pn small{display:block;font-weight:500;font-size:12px;color:var(--mute);margin-top:3px}.pn .pr{display:block;height:5px;border-radius:3px;background:var(--line);margin-top:5px;overflow:hidden}.pn .pr i{display:block;height:100%;border-radius:3px;background:var(--green)}
+:root[data-theme=dark] .pn .pr i{background:#5fae7f}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pn .pr i{background:#5fae7f}}
+.wk .pn{flex-direction:column;align-items:stretch!important;justify-content:center!important}
+.wk{display:grid;grid-template-columns:minmax(96px,1.6fr) repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .wk>div{padding:8px 4px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-items:center;min-height:46px}
 .wk .dh{flex-direction:column;gap:0;font-size:13px;color:var(--mute);background:var(--card);min-height:0}
 .wk .dh b{font-size:16px;color:var(--ink)}
@@ -213,11 +250,12 @@ body:not([data-view=cards]) #deckWrap{display:none}
 .rtrack{height:26px;border-radius:7px;background:var(--card);position:relative}
 .rtrack i{position:absolute;inset:0 auto 0 0;background:var(--green);border-radius:7px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-style:normal;font-weight:600;font-size:13px;white-space:nowrap}
 </style>
-<section id="week"><div class="wrap">
- <div class="head"><h2>The next seven days</h2></div>
+<section id="week" data-pane="week"><div class="wrap">
+ <div class="head"><h2>Watering week</h2></div>
+ <p class="how" style="margin:-6px 0 14px;max-width:70ch">Easy batching: water everything weekly on the same day, skip the peperomia and dragon tree every other week, and give the polka dot an extra drink midweek.</p>
  <div class="wk" id="wk"></div>
  <div class="legend" id="legend"></div>
- <div class="rh"><h3>Watering rhythm in winter</h3><p class="how" style="margin:-4px 0 10px">Easy batching: water everything weekly on the same day, skip the peperomia and dragon tree every other week, and give the polka dot an extra drink midweek.</p><div id="rhythm"></div><p class="how">Days between waterings with the heat on. A rule of thumb, not a timer: always feel the soil first.</p></div>
+ <p class="how" style="margin-top:12px">The bar under each name shows how often it needs water with the heat on, from every 4 to every 14 days. A rule of thumb, not a timer: always feel the soil first.</p>
 </div></section>
 
 <style>
@@ -262,7 +300,7 @@ body:not([data-view=cards]) #deckWrap{display:none}
 .pets{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
 footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 </style>
-<section class="winter"><div class="wrap">
+<div data-pane="tips"><section class="winter"><div class="wrap">
  <h2>Winter on this sill</h2>
  <p style="max-width:62ch;margin:8px 0 0">Set these up once and skip the daily fuss: blinds open, pots grouped together (a pebble tray helps), and a hand-width back from the glass. After that, watering and a weekly once-over cover almost everything.</p>
  <div class="figs">
@@ -277,7 +315,8 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 <footer><div class="wrap">
  <p>Jessica’s windowsill, looked after with love. Plants identified from a photo of her sill. Every pot sits in a cachepot, so tip out any water that collects 15 minutes after watering.</p>
  <p id="sync">Saving on this device.</p>
-</div></footer>
+</div></footer></div>
+<nav class="gnav" aria-label="Sections"><span class="gind" aria-hidden="true"></span><button type="button" data-tab="plants"><svg aria-hidden="true"><use href="#i-leaf"/></svg>Plants</button><button type="button" data-tab="today"><svg aria-hidden="true"><use href="#i-list"/></svg>Today<b class="badge" id="todayBadge"></b></button><button type="button" data-tab="week"><svg aria-hidden="true"><use href="#i-cal"/></svg>Week</button><button type="button" data-tab="tips"><svg aria-hidden="true"><use href="#i-sun"/></svg>Tips</button></nav>
 
 <script>
 {
@@ -447,7 +486,7 @@ function render(){
   document.getElementById('gl-'+p.id).textContent=u===null?'Not logged yet':last(p.id,t.k)===td?(t.k==='cup'?'Cup refreshed today':'Watered today'):u<=0?(t.k==='cup'?'Refresh cup today':'Water today'):`${t.k==='cup'?'Cup':'Water'} in ${u} day${u===1?'':'s'}`}
  const items=[];for(const p of ALL)for(const t of p.tasks){const[c,l]=stat(p.id,t);if(c!=='ok'&&c!=='soon')items.push({p,t,c,l,o:c==='late'?0:c==='done'?3:t.every===1?2:1})}
   const done=items.filter(i=>i.c==='done').length;
- document.getElementById('progT').textContent=`${done} of ${items.length} done`;
+ document.getElementById('progT').textContent=`${done} of ${items.length} done`;{const nb=document.getElementById('todayBadge');if(nb)nb.textContent=(items.length-done)||''}
  document.getElementById('progB').style.width=(items.length?done/items.length*100:0)+'%';
  const row=i=>`<li class="${i.c==='done'?'is-done':''}"><button class="ck" data-p="${i.p.id}" data-k="${i.t.k}" aria-pressed="${i.c==='done'}" aria-label="Mark ${i.t.l} done"></button>${ic(i.t.k)}<span class="t">${i.t.l}${i.p.id==='sill'?'':' · '+i.p.short} <span class="chip ${i.c}">${i.l}</span><span class="how">${i.t.how}</span></span></li>`;
  const pl=items.filter(i=>i.p.id!=='sill'),sl=items.filter(i=>i.p.id==='sill');
@@ -457,7 +496,7 @@ function render(){
  const nm=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
  document.getElementById('finding').textContent=!logged?'Nothing logged yet. Feel each pot’s soil today and tick what you water; the schedule builds itself from there.':waterDue.length?`${nm(waterDue.map(p=>p.short))} ${waterDue.length>1?'need':'needs'} attention today.`:'Every plant is watered. Next up: '+(()=>{const n=PLANTS.map(p=>[p,until(p.id,p.tasks[0])]).filter(x=>x[1]!==null).sort((a,b)=>a[1]-b[1])[0];return n?`${n[0].short} in ${n[1]} day${n[1]===1?'':'s'}.`:'nothing.'})();
  let w='<div class="dh">&nbsp;</div>';for(let i=0;i<7;i++){const d=new Date((tn+i)*864e5);w+=`<div class="dh ${i?'':'now'}">${d.toLocaleDateString('en-CA',{weekday:'short',timeZone:'UTC'})}<b>${d.getUTCDate()}</b></div>`}
- for(const p of ALL){w+=`<div class="pn">${p.short}</div>`;const cells=Array.from({length:7},()=>[]);
+ for(const p of ALL){const ev=p.tasks[0].every;w+=`<div class="pn"><span>${p.short}</span>${p.id==='sill'?'':`<span class="pr"><i style="width:${Math.round(ev/14*100)}%"></i></span>`}<small>${p.id==='sill'?'weekly once-over':`${ev} days`}</small></div>`;const cells=Array.from({length:7},()=>[]);
   for(const t of p.tasks){if(t.every===1){if(p.id==='sill')continue}const u=until(p.id,t),late=u!==null&&u<0;let s=u===null?0:Math.max(0,u);for(;s<7;s+=t.every)cells[s].push(ic(t.k,s===0&&late?'late':''))}
   w+=cells.map(c=>`<div>${c.join('')}</div>`).join('')}
  document.getElementById('wk').innerHTML=w;
@@ -467,7 +506,7 @@ function render(){
 }
 function statics(){
  document.getElementById('legend').innerHTML=[['water','Water'],['cup','Refresh urn cup'],['rotate','Weekly once-over']].map(([k,l])=>`<span><svg aria-hidden="true"><use href="#i-${k}"/></svg>${l}</span>`).join('');
- const mx=14;document.getElementById('rhythm').innerHTML=PLANTS.map(p=>{const t=p.tasks[0];return `<div class="rrow"><span>${p.short}</span><div class="rtrack"><i style="width:${Math.max(22,t.every/mx*100)}%">${t.every} days</i></div></div>`}).join('');
+ const mx=14;if(document.getElementById('rhythm'))document.getElementById('rhythm').innerHTML=PLANTS.map(p=>{const t=p.tasks[0];return `<div class="rrow"><span>${p.short}</span><div class="rtrack"><i style="width:${Math.max(22,t.every/mx*100)}%">${t.every} days</i></div></div>`}).join('');
 }
 async function setTask(p,k,val){const o={...(S[p]||{})};if(val===null){o[k]=ok(o[k+'_p']);o[k+'_p']=''}else{if(o[k]!==val)o[k+'_p']=ok(o[k]);o[k]=val}
  S[p]=o;saveLocal();render();const st=document.getElementById('status');st.className='';
@@ -524,12 +563,14 @@ const endDrag=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;
  if(Math.abs(dx)>w*.3||Math.abs(v)>.4&&Math.sign(v)===Math.sign(dx))flick(Math.sign(dx)||Math.sign(v),v);else spring(0,v,{k:320,c:22})};
 deckEl.addEventListener('pointerup',endDrag);deckEl.addEventListener('pointercancel',endDrag);
 document.getElementById('dNext').onclick=()=>flick(-1,-.8);document.getElementById('dPrev').onclick=back;
-document.addEventListener('keydown',e=>{if(document.body.dataset.view!=='cards'||dlg.open||e.target.closest('input'))return;if(e.key==='ArrowRight')flick(-1,-.8);if(e.key==='ArrowLeft')back()});
+document.addEventListener('keydown',e=>{if(document.body.dataset.tab!=='plants'||dlg.open||e.target.closest('input'))return;if(e.key==='ArrowRight')flick(-1,-.8);if(e.key==='ArrowLeft')back()});
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-card]');if(b)openCard(b.dataset.card)});
 addEventListener('resize',()=>layout());
 function setView(v){document.body.dataset.view=v;document.querySelectorAll('.vt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));try{localStorage.setItem('leafy-view',v)}catch(_){}if(v==='cards')buildDeck()}
 document.querySelectorAll('.vt button').forEach(b=>b.onclick=()=>setView(b.dataset.view));
-setView((()=>{try{return localStorage.getItem('leafy-view')}catch(_){}})()==='cards'?'cards':'sill');
+function setTab(t){document.body.dataset.tab=t;const bs=[...document.querySelectorAll('.gnav button')];bs.forEach((b,i)=>{if(b.dataset.tab===t){b.setAttribute('aria-current','page');document.querySelector('.gind').style.transform=`translateX(${i*(b.offsetWidth+2)}px)`}else b.removeAttribute('aria-current')});scrollTo(0,0);if(t==='plants')layout();try{sessionStorage.setItem('leafy-tab',t)}catch(_){}}
+document.querySelectorAll('.gnav button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+setView('cards');setTab((()=>{try{return sessionStorage.getItem('leafy-tab')}catch(_){}})()||'plants');
 setInterval(()=>{const now=TD();if(now!==window.__d){window.__d=now;render()}},60000);window.__d=TD();
 (async()=>{try{db=await window.claude?.use?.('db')}catch(e){db=null}
  if(!db)return;
