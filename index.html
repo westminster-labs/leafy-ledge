@@ -165,6 +165,10 @@ body:not([data-tab=plants]) #deckWrap{display:none!important}
 body[data-tab=today] [data-pane=today],body[data-tab=week] [data-pane=week],body[data-tab=tips] [data-pane=tips]{display:block}
 [data-pane]{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 [data-pane=tips] .winter{margin-top:0}
+body{transition:background-color .4s cubic-bezier(.2,.8,.2,1)}
+.top{transition:padding .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes paneIn{from{opacity:0;transform:translate3d(calc(var(--dir,0) * 22px),10px,0)}to{opacity:1;transform:none}}
+.pane-in{animation:paneIn .42s cubic-bezier(.2,.8,.2,1) both}
 [data-pane=tips] footer{padding-bottom:0}
 .gnav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;gap:2px;padding:6px;border-radius:999px;background:light-dark(rgba(255,255,255,.6),rgba(28,38,32,.55));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid light-dark(rgba(255,255,255,.75),rgba(255,255,255,.14));box-shadow:0 12px 34px rgba(0,0,0,.24),inset 0 1px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.12))}
 .gnav button{position:relative;z-index:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:72px;height:54px;border-radius:999px;color:light-dark(#435047,#c3cfc7);font:600 11px/1 Inter,system-ui,sans-serif;cursor:pointer;transition:color .25s,transform .12s;-webkit-tap-highlight-color:transparent}
@@ -568,7 +572,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-card
 addEventListener('resize',()=>layout());
 function setView(v){document.body.dataset.view=v;document.querySelectorAll('.vt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));try{localStorage.setItem('leafy-view',v)}catch(_){}if(v==='cards')buildDeck()}
 document.querySelectorAll('.vt button').forEach(b=>b.onclick=()=>setView(b.dataset.view));
-function setTab(t){document.body.dataset.tab=t;const bs=[...document.querySelectorAll('.gnav button')];bs.forEach((b,i)=>{if(b.dataset.tab===t){b.setAttribute('aria-current','page');document.querySelector('.gind').style.transform=`translateX(${i*(b.offsetWidth+2)}px)`}else b.removeAttribute('aria-current')});scrollTo(0,0);if(t==='plants')layout();try{sessionStorage.setItem('leafy-tab',t)}catch(_){}}
+const TABS=['plants','today','week','tips'],PANE={plants:'#deckWrap',today:'#today',week:'#week',tips:'[data-pane=tips]'};
+function setTab(t){const prev=document.body.dataset.tab;if(prev===t)return;const dir=prev?(TABS.indexOf(t)>TABS.indexOf(prev)?1:-1):0;document.body.style.setProperty('--dir',dir);document.body.dataset.tab=t;
+ const pe=document.querySelector(PANE[t]);if(pe&&prev){pe.classList.remove('pane-in');void pe.offsetWidth;pe.classList.add('pane-in')}const bs=[...document.querySelectorAll('.gnav button')];bs.forEach((b,i)=>{if(b.dataset.tab===t){b.setAttribute('aria-current','page');document.querySelector('.gind').style.transform=`translateX(${i*(b.offsetWidth+2)}px)`}else b.removeAttribute('aria-current')});scrollTo(0,0);if(t==='plants')layout();try{sessionStorage.setItem('leafy-tab',t)}catch(_){}}
 document.querySelectorAll('.gnav button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 setView('cards');setTab((()=>{try{return sessionStorage.getItem('leafy-tab')}catch(_){}})()||'plants');
 setInterval(()=>{const now=TD();if(now!==window.__d){window.__d=now;render()}},60000);window.__d=TD();
