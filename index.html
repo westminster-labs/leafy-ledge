@@ -169,6 +169,15 @@ body{transition:background-color .4s cubic-bezier(.2,.8,.2,1)}
 .top{transition:padding .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes paneIn{from{opacity:0;transform:translate3d(calc(var(--dir,0) * 22px),10px,0)}to{opacity:1;transform:none}}
 .pane-in{animation:paneIn .42s cubic-bezier(.2,.8,.2,1) both}
+/* one green canvas for every tab; content sits on cards */
+body,body[data-tab]{background:var(--green)}
+section[data-pane]{padding:6px 0 calc(110px + env(safe-area-inset-bottom))}
+[data-pane] .wrap{margin:0 max(12px,calc((100% - 1240px)/2));background:var(--bg);border-radius:26px;padding:24px 18px;box-shadow:0 18px 40px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.1)}
+@media(min-width:700px){[data-pane] .wrap{padding:30px 28px}}
+[data-pane=tips]{padding-top:6px}
+[data-pane=tips] .winter{background:none;padding:0}
+[data-pane=tips] footer{color:#c4d6c8}
+[data-pane=tips] footer .wrap{background:none;box-shadow:none;padding:18px 6px 0}
 [data-pane=tips] footer{padding-bottom:0}
 .gnav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;gap:2px;padding:6px;border-radius:999px;background:light-dark(rgba(255,255,255,.6),rgba(28,38,32,.55));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid light-dark(rgba(255,255,255,.75),rgba(255,255,255,.14));box-shadow:0 12px 34px rgba(0,0,0,.24),inset 0 1px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.12))}
 .gnav button{position:relative;z-index:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:72px;height:54px;border-radius:999px;color:light-dark(#435047,#c3cfc7);font:600 11px/1 Inter,system-ui,sans-serif;cursor:pointer;transition:color .25s,transform .12s;-webkit-tap-highlight-color:transparent}
