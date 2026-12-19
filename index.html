@@ -159,7 +159,7 @@ body:not([data-tab=plants]) #deckWrap{display:none!important}
 #deckWrap{flex:1;display:flex;flex-direction:column;padding:0 0 calc(92px + env(safe-area-inset-bottom))}
 .deck{flex:1;height:auto!important;min-height:380px;width:min(100%,520px)!important;margin:46px auto 0!important}
 @media(max-width:520px){.wk{grid-template-columns:minmax(84px,1.5fr) repeat(7,minmax(0,1fr))!important}.wk>div{padding:8px 1px}.wk .dh{font-size:11px}.wk .dh b{font-size:14px}.wk .pn{padding-left:8px!important}.wk svg{width:15px;height:15px}}
-.deck-nav{margin-top:14px!important}
+.deck-nav{margin-top:16px!important;min-height:10px}
 #deckCount{margin:6px 0 0!important}
 [data-pane]{display:none}
 body[data-tab=today] [data-pane=today],body[data-tab=week] [data-pane=week],body[data-tab=tips] [data-pane=tips]{display:block}
@@ -180,7 +180,7 @@ body[data-tab=today] [data-pane=today],body[data-tab=week] [data-pane=week],body
  <div class="wrap">
   <h1>Jess’s Leafy Ledge</h1>
   <div class="sub"><p id="finding">Loading the care log.</p><span class="sub-r"><span id="date"></span><span class="vt" role="group" aria-label="Layout"><button type="button" data-view="sill" aria-pressed="true">Sill</button><button type="button" data-view="cards" aria-pressed="false">Cards</button></span></span></div>
-  <div id="deckWrap"><div class="deck" id="deck" role="region" aria-roledescription="carousel" aria-label="Plant cards. Swipe to flip through."></div><div class="deck-nav"><button type="button" id="dPrev" aria-label="Previous plant"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="ddots" id="ddots"></span><button type="button" id="dNext" aria-label="Next plant"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><p id="deckCount" aria-live="polite"></p></div>
+  <div id="deckWrap"><div class="deck" id="deck" role="region" aria-roledescription="carousel" aria-label="Plant cards. Swipe to flip through."></div><div class="deck-nav"><span class="ddots" id="ddots"></span></div><p id="deckCount" aria-live="polite"></p></div>
   <div class="sill"><div id="tiles"></div></div>
   <div class="ledge" aria-hidden="true"></div>
   <p class="cap">The thirst gauge fills as each plant approaches its next watering. Tap a plant to see its care card and water it.</p>
@@ -562,7 +562,7 @@ const endDrag=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;
  const a=d.pts[0],b=d.pts[d.pts.length-1],v=b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0]):0,w=deckEl.clientWidth;
  if(Math.abs(dx)>w*.3||Math.abs(v)>.4&&Math.sign(v)===Math.sign(dx))flick(Math.sign(dx)||Math.sign(v),v);else spring(0,v,{k:320,c:22})};
 deckEl.addEventListener('pointerup',endDrag);deckEl.addEventListener('pointercancel',endDrag);
-document.getElementById('dNext').onclick=()=>flick(-1,-.8);document.getElementById('dPrev').onclick=back;
+
 document.addEventListener('keydown',e=>{if(document.body.dataset.tab!=='plants'||dlg.open||e.target.closest('input'))return;if(e.key==='ArrowRight')flick(-1,-.8);if(e.key==='ArrowLeft')back()});
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-card]');if(b)openCard(b.dataset.card)});
 addEventListener('resize',()=>layout());
